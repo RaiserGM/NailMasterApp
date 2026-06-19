@@ -1,0 +1,130 @@
+/* UserModal.css */
+.umodal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(61,43,31,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.umodal {
+  background: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 24px 64px rgba(61,43,31,0.22);
+  width: 100%; max-width: 600px;
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  animation: slideUp 0.25s ease;
+  /* Важно: overflow hidden на контейнере, скролл внутри body */
+  overflow: hidden;
+}
+
+.umodal-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0; /* не сжимается */
+}
+.umodal-header-left { display: flex; align-items: center; gap: 14px; }
+.umodal-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rose), var(--color-rose-dark));
+  color: white; font-size: 20px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.umodal-title { font-size: 18px; margin-bottom: 2px; }
+.umodal-phone { font-size: 13px; color: var(--color-text-muted); }
+
+/* Вкладки */
+.umodal-tabs {
+  display: flex; border-bottom: 2px solid var(--color-border);
+  flex-shrink: 0; padding: 0 24px;
+}
+.umodal-tab {
+  padding: 12px 16px; border: none; background: none;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  cursor: pointer; color: var(--color-text-muted);
+  border-bottom: 3px solid transparent; margin-bottom: -2px;
+  transition: all var(--transition);
+  display: flex; align-items: center; gap: 6px;
+}
+.umodal-tab:hover { color: var(--color-brown); }
+.umodal-tab.active { color: var(--color-rose-dark); border-bottom-color: var(--color-rose-dark); }
+.umodal-tab-count {
+  background: var(--color-rose-dark); color: white;
+  border-radius: 10px; padding: 1px 7px; font-size: 11px;
+}
+
+/* Тело — скроллируемая область */
+.umodal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  flex: 1; /* занимает всё доступное место */
+}
+.umodal-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.umodal-full { grid-column: span 2; }
+.umodal-notes { resize: vertical; min-height: 80px; font-family: var(--font-body); line-height: 1.5; }
+
+/* Футер — всегда снизу, не скроллируется */
+.umodal-footer {
+  display: flex; justify-content: flex-end; gap: 12px;
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background: var(--color-white);
+}
+
+/* История */
+.umodal-history {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 16px 24px 20px;
+}
+.umodal-history-empty { text-align: center; padding: 48px 24px; color: var(--color-text-muted); }
+.umodal-history-empty span { font-size: 40px; display: block; margin-bottom: 12px; }
+
+.umodal-history-list { display: flex; flex-direction: column; gap: 10px; }
+.umodal-appt-card {
+  border-radius: 12px; padding: 14px 16px;
+  background: var(--color-beige);
+  border: 1px solid var(--color-border);
+}
+.umodal-appt-clickable { cursor: pointer; transition: all var(--transition); }
+.umodal-appt-clickable:hover { transform: translateY(-2px); box-shadow: var(--shadow-medium); border-color: var(--color-rose); }
+
+.umodal-appt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.umodal-appt-service { font-weight: 700; font-size: 14px; }
+.umodal-appt-details { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--color-text-muted); }
+.umodal-appt-notes { margin-top: 8px; font-size: 12px; color: var(--color-text-muted); font-style: italic; }
+
+/* Мобильный */
+@media (max-width: 580px) {
+  .umodal-overlay { align-items: flex-end; padding: 0; }
+  .umodal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+  .umodal-form-grid { grid-template-columns: 1fr; }
+  .umodal-full { grid-column: span 1; }
+  .umodal-body, .umodal-history { padding: 16px; }
+  .umodal-header, .umodal-footer { padding-left: 16px; padding-right: 16px; }
+  .umodal-tabs { padding: 0 16px; }
+}
+
+.umodal-contact-section{margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border);}
+.umodal-admin-section{margin-top:16px;padding:16px;background:linear-gradient(135deg,rgba(248,180,200,0.06),rgba(249,213,167,0.06));border:1px solid var(--color-rose-light);border-radius:var(--border-radius-sm);}
+.umodal-section-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--color-text-muted);margin-bottom:12px;}
+.prefs-section{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--color-border);}
+.prefs-section:last-child{border-bottom:none;}
+.prefs-empty{font-size:13px;color:var(--color-text-muted);font-style:italic;margin-bottom:10px;}
+.prefs-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.pref-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:var(--color-rose-light);border:1px solid var(--color-rose);font-size:13px;}
+.pref-material{background:#e3f2fd;border-color:#90caf9;}
+.pref-service{font-size:11px;color:var(--color-text-muted);}
+.pref-notes{font-size:11px;color:var(--color-text-muted);font-style:italic;}
+.pref-del{background:none;border:none;cursor:pointer;color:var(--color-error);font-size:12px;padding:0 2px;}
+.pref-add-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.pref-add-form .form-input{margin-bottom:0;}

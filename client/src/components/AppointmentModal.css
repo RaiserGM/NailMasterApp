@@ -1,0 +1,221 @@
+/* AppointmentModal.css */
+.appt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 43, 31, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.appt-modal {
+  background: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 24px 64px rgba(61, 43, 31, 0.22);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.appt-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  background: var(--color-white);
+  z-index: 2;
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.appt-modal-title {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.appt-modal-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: var(--color-white);
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.appt-modal-close:hover { background: var(--color-error-bg); border-color: var(--color-error); color: var(--color-error); }
+
+.appt-modal-body { padding: 0 28px 28px; }
+
+.appt-section {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.appt-section:last-child { border-bottom: none; }
+
+.appt-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-text-muted);
+  margin-bottom: 14px;
+}
+
+.appt-info-grid { display: flex; flex-direction: column; gap: 8px; }
+
+.appt-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--color-beige);
+  border-radius: 8px;
+  gap: 12px;
+}
+
+.appt-info-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.appt-info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: right;
+}
+
+.appt-highlight {
+  color: var(--color-rose-dark);
+  font-size: 16px;
+}
+
+/* Админ блок */
+.appt-admin-section {
+  background: linear-gradient(135deg, rgba(248,180,200,0.06), rgba(249,213,167,0.06));
+  border: 1px solid var(--color-rose-light);
+  border-radius: var(--border-radius-sm);
+  padding: 16px !important;
+  margin: 8px 0;
+}
+
+.appt-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+/* Кнопки статуса */
+.appt-status-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Кнопка уведомления */
+.btn-notification {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 2px solid var(--color-rose);
+  background: var(--color-rose-pale);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--color-rose-dark);
+  transition: all var(--transition);
+  width: 100%;
+  justify-content: center;
+}
+.btn-notification:hover {
+  background: var(--color-rose-light);
+  box-shadow: 0 4px 16px rgba(232,145,168,0.3);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .appt-modal { border-radius: 20px 20px 0 0; max-height: 95vh; }
+  .appt-modal-overlay { align-items: flex-end; padding: 0; }
+  .appt-modal-header { padding: 20px 20px 14px; }
+  .appt-modal-body { padding: 0 20px 24px; }
+  .appt-status-actions { flex-direction: column; }
+}
+
+/* Кнопки уведомлений */
+.appt-notify-buttons { display: flex; flex-direction: column; gap: 8px; }
+.btn-notification-cancel {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+.btn-notification-cancel:hover { background: var(--color-error); color: white; }
+
+/* Подтверждение отмены */
+.appt-cancel-confirm {
+  background: var(--color-error-bg);
+  border: 1px solid #ffcdd2;
+  border-radius: var(--border-radius-sm);
+  padding: 16px;
+}
+.appt-cancel-confirm p { font-size: 14px; color: var(--color-text); margin-bottom: 12px; font-weight: 500; }
+.appt-cancel-actions { display: flex; gap: 10px; }
+
+/* Попап напоминания */
+.reminder-popup-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(61,43,31,0.55); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.reminder-popup {
+  background: var(--color-white); border-radius: var(--border-radius-lg);
+  padding: 32px; max-width: 420px; width: 100%;
+  box-shadow: 0 24px 64px rgba(61,43,31,0.25);
+  text-align: center; animation: slideUp 0.25s ease;
+  border: 2px solid #ff7043;
+}
+.reminder-popup-icon { font-size: 48px; margin-bottom: 12px; }
+.reminder-popup-title { font-size: 18px; color: #e65100; margin-bottom: 12px; }
+.reminder-popup-text {
+  font-size: 15px; color: var(--color-text); line-height: 1.6;
+  margin-bottom: 20px; background: #fff8f6; border-radius: 10px;
+  padding: 14px 16px; border: 1px solid #ffccbc;
+}
+
+/* Строка напоминания в инфо-блоке */
+.appt-reminder-row { background: #fff8f6 !important; border: 1px solid #ffccbc; border-radius: 8px; }
+.appt-reminder-val { color: #e65100 !important; font-size: 13px !important; }
+
+.appt-materials-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.appt-material-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:#e3f2fd;border:1px solid #90caf9;border-radius:16px;font-size:12px;}
+.appt-material-tag button{background:none;border:none;cursor:pointer;color:var(--color-error);font-size:11px;padding:0;}
+.appt-materials-prefs{margin-top:6px;}
+.appt-prefs-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.appt-pref-chip{padding:3px 10px;border-radius:12px;border:1px dashed #90caf9;background:var(--color-white);cursor:pointer;font-size:12px;transition:all var(--transition);}
+.appt-pref-chip:hover{background:#e3f2fd;border-style:solid;}
+.appt-pref-supply{border-color:#a5d6a7;}
+.appt-pref-supply:hover{background:#e8f5e9;}

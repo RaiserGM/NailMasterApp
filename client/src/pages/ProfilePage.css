@@ -1,0 +1,120 @@
+/* ProfilePage.css */
+.profile-page {
+  padding: 40px 0 80px;
+  min-height: calc(100vh - 68px);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rose), var(--color-rose-dark));
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(232, 145, 168, 0.4);
+}
+
+.profile-header h1 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.profile-phone {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.role-admin {
+  background: #fff8e1;
+  color: #f57f17;
+  border: 1px solid #ffe082;
+}
+
+.role-client {
+  background: var(--color-rose-light);
+  color: var(--color-rose-dark);
+  border: 1px solid var(--color-rose);
+}
+
+.profile-card {
+  max-width: 560px;
+  margin-bottom: 20px;
+}
+
+.profile-card h2 {
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.password-section {
+  margin: 8px 0 20px;
+}
+
+.password-toggle {
+  background: none;
+  border: 2px dashed var(--color-border);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-brown);
+  cursor: pointer;
+  transition: all var(--transition);
+  width: 100%;
+  text-align: left;
+}
+
+.password-toggle:hover {
+  background: var(--color-rose-pale);
+  border-color: var(--color-rose);
+}
+
+.password-fields {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--color-beige);
+  border-radius: var(--border-radius-sm);
+}
+
+.profile-info-card {
+  max-width: 560px;
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  padding: 16px 24px;
+}
+
+.profile-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .profile-header { flex-direction: column; align-items: flex-start; }
+  .profile-avatar { width: 64px; height: 64px; font-size: 24px; }
+}
+.profile-contacts-section{margin:20px 0;padding:16px;background:var(--color-beige);border-radius:var(--border-radius-sm);}

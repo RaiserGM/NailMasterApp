@@ -1,0 +1,101 @@
+/* AdminCalendarPage.css */
+.adcal-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Календарь */
+.adcal-calendar { padding: 20px; }
+.adcal-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.adcal-title { font-family:var(--font-display); font-size:18px; font-weight:500; }
+
+.adcal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 16px;
+}
+
+.adcal-wd {
+  text-align: center; font-size:11px; font-weight:700;
+  color:var(--color-text-muted); text-transform:uppercase;
+  padding: 6px 0; letter-spacing: 0.5px;
+}
+
+.adcal-day {
+  min-height: 52px; border-radius:10px; padding:4px;
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; transition: all var(--transition);
+}
+.adcal-day-active {
+  cursor:pointer; background:var(--color-beige);
+}
+.adcal-day-active:hover { background:var(--color-rose-pale); transform:scale(1.05); }
+.adcal-today { background:var(--color-rose-light) !important; font-weight:800; }
+.adcal-selected { background:linear-gradient(135deg,var(--color-rose),var(--color-rose-dark)) !important; color:white; }
+.adcal-selected .adcal-daynum { color:white; }
+.adcal-past { opacity:0.6; }
+
+.adcal-daynum { font-size:13px; font-weight:600; color:var(--color-text); line-height:1; margin-bottom:3px; }
+.adcal-selected .adcal-count { background:white; color:var(--color-rose-dark); }
+
+.adcal-dots { display:flex; flex-wrap:wrap; gap:2px; justify-content:center; }
+.adcal-dot { width:6px; height:6px; border-radius:50%; }
+.adcal-more { font-size:9px; color:var(--color-text-muted); }
+.adcal-count {
+  position:absolute; top:3px; right:3px;
+  background:var(--color-rose-dark); color:white;
+  border-radius:10px; font-size:9px; font-weight:700;
+  padding:1px 5px; line-height:1.4;
+}
+
+/* Легенда */
+.adcal-legend { display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--color-border); }
+.adcal-legend-item { display:flex; align-items:center; gap:4px; font-size:11px; color:var(--color-text-muted); }
+.adcal-legend-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.adcal-legend-label {}
+
+/* Панель дня */
+.adcal-empty-panel {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:60px 24px; text-align:center; color:var(--color-text-muted);
+}
+.adcal-empty-icon { font-size:48px; margin-bottom:16px; }
+
+.adcal-day-card { padding:20px; }
+.adcal-day-title {
+  font-size:16px; margin-bottom:16px; display:flex; align-items:center;
+  justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.adcal-day-badge {
+  background:var(--color-rose-light); color:var(--color-rose-dark);
+  border-radius:20px; padding:3px 12px; font-size:12px;
+  font-family:var(--font-body); font-weight:600;
+}
+.adcal-day-empty { text-align:center; padding:32px; color:var(--color-text-muted); }
+
+.adcal-day-list { display:flex; flex-direction:column; gap:8px; }
+.adcal-appt-row {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 14px; border-radius:12px;
+  background:var(--color-beige); cursor:pointer;
+  transition:all var(--transition); border:1px solid transparent;
+}
+.adcal-appt-row:hover { background:var(--color-rose-pale); border-color:var(--color-rose); transform:translateX(3px); }
+.adcal-appt-time { font-size:16px; font-weight:800; color:var(--color-rose-dark); min-width:48px; }
+.adcal-appt-info { flex:1; }
+.adcal-appt-name { font-weight:600; font-size:14px; }
+.adcal-appt-service { font-size:12px; color:var(--color-text-muted); margin-top:2px; }
+.adcal-appt-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.adcal-appt-price { font-size:13px; font-weight:700; color:var(--color-rose-dark); }
+
+@media (max-width: 900px) {
+  .adcal-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .adcal-day { min-height:44px; }
+  .adcal-daynum { font-size:12px; }
+  .adcal-legend { display:none; }
+}

@@ -1,0 +1,82 @@
+/* Navbar.css */
+.navbar {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky; top:0; z-index:100;
+  box-shadow: 0 2px 20px rgba(122,76,60,0.06);
+}
+.navbar-inner { display:flex; align-items:center; gap:16px; height:68px; }
+
+.navbar-logo { display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+.navbar-logo-icon { font-size:26px; line-height:1; }
+.navbar-logo-title { font-family:var(--font-display); font-size:17px; font-weight:600; color:var(--color-text); line-height:1.2; }
+.navbar-logo-sub { font-size:10px; color:var(--color-text-muted); letter-spacing:0.5px; }
+
+.navbar-links { display:flex; align-items:center; gap:2px; flex:1; }
+.navbar-link { padding:7px 13px; border-radius:8px; font-size:13px; font-weight:600; color:var(--color-text-muted); text-decoration:none; transition:all var(--transition); white-space:nowrap; }
+.navbar-link:hover { color:var(--color-brown); background:var(--color-rose-pale); }
+.navbar-link.active { color:var(--color-rose-dark); background:var(--color-rose-light); }
+
+.navbar-right { display:flex; align-items:center; gap:10px; margin-left:auto; flex-shrink:0; }
+
+/* Кнопка пользователя */
+.navbar-user-wrap { position:relative; }
+.navbar-user-btn {
+  display:flex; align-items:center; gap:7px;
+  padding:7px 12px; border-radius:50px;
+  border:2px solid var(--color-border); background:var(--color-white);
+  cursor:pointer; transition:all var(--transition);
+}
+.navbar-user-btn:hover { border-color:var(--color-rose); background:var(--color-rose-pale); }
+.navbar-user-icon { font-size:16px; }
+.navbar-user-details { display:flex; flex-direction:column; line-height:1.2; text-align:left; }
+.navbar-user-name { font-size:13px; font-weight:600; color:var(--color-text); max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.navbar-user-phone { font-size:11px; color:var(--color-text-muted); max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.navbar-user-chevron { font-size:10px; color:var(--color-text-muted); margin-left:2px; }
+
+/* Дропдаун */
+.navbar-user-dropdown {
+  position:absolute; top:calc(100% + 8px); right:0;
+  background:var(--color-white); border:1px solid var(--color-border);
+  border-radius:var(--border-radius); box-shadow:var(--shadow-medium);
+  min-width:200px; z-index:200; overflow:hidden;
+  animation: fadeIn 0.15s ease;
+}
+.navbar-drop-link {
+  display:block; padding:12px 16px; font-size:14px; font-weight:600;
+  color:var(--color-text-muted); text-decoration:none; transition:all var(--transition);
+}
+.navbar-drop-link:hover { background:var(--color-rose-pale); color:var(--color-rose-dark); }
+.navbar-drop-link.active { background:var(--color-rose-light); color:var(--color-rose-dark); }
+.navbar-drop-divider { height:1px; background:var(--color-border); margin:4px 0; }
+.navbar-drop-logout {
+  display:block; width:100%; padding:12px 16px; border:none; background:none;
+  font-family:var(--font-body); font-size:14px; font-weight:600;
+  color:var(--color-error); cursor:pointer; text-align:left; transition:background var(--transition);
+}
+.navbar-drop-logout:hover { background:var(--color-error-bg); }
+
+/* Кнопка выхода десктоп */
+.btn-logout {
+  display:inline-flex; align-items:center; gap:6px; padding:8px 14px;
+  border-radius:50px; border:2px solid var(--color-border); background:var(--color-white);
+  font-family:var(--font-body); font-size:13px; font-weight:600;
+  cursor:pointer; color:var(--color-text-muted); transition:all var(--transition); white-space:nowrap;
+}
+.btn-logout:hover { background:var(--color-error-bg); border-color:var(--color-error); color:var(--color-error); }
+.logout-icon { font-size:14px; }
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .navbar-links { display:none; }
+  .navbar-logout-desk { display:none; }
+  .navbar-logo-sub { display:none; }
+  /* На мобильном дропдаун — основная навигация */
+  .navbar-user-dropdown { min-width:240px; }
+}
+@media (min-width: 769px) {
+  /* На десктопе дропдаун не нужен — есть ссылки в navbar */
+  /* Но оставляем кнопку пользователя для удобства */
+  .navbar-user-dropdown { display: none !important; }
+}

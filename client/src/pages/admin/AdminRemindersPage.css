@@ -1,0 +1,81 @@
+/* AdminRemindersPage.css */
+.reminders-empty { text-align:center; padding:60px 24px; }
+.reminders-empty-icon { font-size:56px; margin-bottom:16px; }
+.reminders-empty h2 { font-size:22px; margin-bottom:8px; }
+.reminders-empty p { color:var(--color-text-muted); }
+
+.reminders-header-info { display:flex; align-items:center; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.reminders-count-badge { background:var(--color-rose-light); color:var(--color-rose-dark); border-radius:20px; padding:5px 14px; font-size:13px; font-weight:700; }
+.reminders-hint { font-size:13px; color:var(--color-text-muted); }
+
+.reminders-list { display:flex; flex-direction:column; gap:10px; }
+.reminder-card {
+  display:flex; align-items:center; gap:16px; padding:16px 20px;
+  cursor:pointer; transition:all var(--transition);
+}
+.reminder-card:hover { border-color:var(--color-rose); transform:translateY(-2px); box-shadow:var(--shadow-medium); }
+
+.reminder-card-left { display:flex; align-items:center; gap:16px; flex:1; }
+.reminder-time { font-size:22px; font-weight:800; color:var(--color-rose-dark); min-width:56px; flex-shrink:0; }
+.reminder-info { flex:1; }
+.reminder-client { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.reminder-client-name { font-weight:700; font-size:15px; }
+.reminder-client-phone { font-size:13px; color:var(--color-text-muted); }
+.reminder-service { font-size:13px; color:var(--color-text-muted); }
+.reminder-note { font-size:12px; color:#e65100; margin-top:4px; font-weight:500; }
+
+.reminder-card-right { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+
+/* Модал напоминания */
+.reminders-modal {
+  background:var(--color-white); border-radius:var(--border-radius-lg);
+  box-shadow:0 24px 64px rgba(61,43,31,0.22);
+  width:100%; max-width:540px; max-height:90vh;
+  display:flex; flex-direction:column; overflow:hidden;
+  animation:slideUp 0.25s ease;
+}
+.reminders-modal-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 24px 16px; border-bottom:1px solid var(--color-border); flex-shrink:0;
+}
+.reminders-modal-header h3 { font-size:18px; }
+.reminders-modal-body {
+  overflow-y:auto; -webkit-overflow-scrolling:touch; padding:20px 24px 24px; flex:1;
+}
+
+.reminders-modal-appt {
+  background:var(--color-beige); border-radius:var(--border-radius-sm);
+  overflow:hidden; margin-bottom:16px; border:1px solid var(--color-border);
+}
+.rma-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 16px; border-bottom:1px solid var(--color-border); font-size:13px;
+  gap:8px;
+}
+.rma-row:last-child { border-bottom:none; }
+.rma-row span:first-child { color:var(--color-text-muted); flex-shrink:0; }
+.rma-row span:last-child { font-weight:500; text-align:right; }
+.rma-reminder { background:#fff8f6; }
+.rma-reminder span:last-child { color:#e65100; font-weight:600; }
+
+@media (max-width:600px) {
+  .reminder-card { flex-direction:column; align-items:flex-start; }
+  .reminder-card-right { flex-direction:row; align-items:center; width:100%; justify-content:space-between; }
+  .reminders-modal { border-radius:20px 20px 0 0; }
+  .modal-overlay { align-items:flex-end; }
+}
+
+/* Статус отправки */
+.reminders-sent-badge { font-size:13px; color:#2e7d32; font-weight:600; background:var(--color-success-bg); padding:5px 14px; border-radius:20px; }
+.reminder-sent { opacity:0.8; border-left:4px solid #4caf50; }
+.reminder-sent-badge-wrap { margin-bottom:6px; }
+.reminder-sent-label { font-size:11px; font-weight:700; color:#2e7d32; background:#e8f5e9; padding:2px 8px; border-radius:10px; }
+.reminder-notsent-label { font-size:11px; font-weight:700; color:#e65100; background:#fff3e0; padding:2px 8px; border-radius:10px; }
+.reminder-client-email { font-size:11px; color:var(--color-text-muted); margin-left:4px; }
+
+/* Статус в модале */
+.rma-sent-status { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; background:var(--color-beige); border-radius:10px; margin-bottom:14px; font-size:13px; font-weight:500; }
+
+/* Кнопка автоотправки */
+.rma-actions-grid { display:flex; flex-direction:column; gap:10px; }
+.rma-auto-btn { width:100%; font-size:15px; padding:14px; }

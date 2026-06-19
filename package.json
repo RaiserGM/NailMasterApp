@@ -1,0 +1,16 @@
+{
+  "name": "manicure-booking",
+  "version": "1.0.0",
+  "description": "Онлайн-запись к мастеру маникюра",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && node index.js",
+    "client": "cd client && npm start",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "dotenv": "^17.4.2",
+    "nodemailer": "^9.0.1"
+  }
+}

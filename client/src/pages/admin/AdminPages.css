@@ -1,0 +1,680 @@
+/* AdminPages.css — Общие стили для всех страниц админки */
+.admin-page {
+  padding: 40px 0 80px;
+  min-height: calc(100vh - 68px);
+}
+
+.admin-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.admin-page-header h1 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.admin-page-header p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Форма создания */
+.admin-create-form {
+  margin-bottom: 28px;
+}
+
+.admin-create-form h3 {
+  font-size: 17px;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.admin-form-grid .form-group {
+  margin-bottom: 0;
+}
+
+.force-check {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-rose-dark);
+  cursor: pointer;
+}
+
+/* Фильтры статуса */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 2px solid var(--color-border);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-tab:hover {
+  border-color: var(--color-rose);
+  color: var(--color-rose-dark);
+}
+
+.filter-tab.active {
+  background: var(--color-rose-light);
+  border-color: var(--color-rose-dark);
+  color: var(--color-rose-dark);
+}
+
+.filter-count {
+  background: var(--color-rose-dark);
+  color: white;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+/* Таблица */
+.table-wrapper {
+  padding: 0;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.table-id {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.table-phone {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.table-service {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.table-service-meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.table-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.table-no-action {
+  color: var(--color-grey);
+  font-size: 14px;
+}
+
+.empty-table {
+  text-align: center;
+  padding: 48px;
+  color: var(--color-text-muted);
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+}
+
+/* Услуги в сетке */
+.services-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.service-admin-card {
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.service-admin-card.editing {
+  border-color: var(--color-rose);
+  box-shadow: 0 0 0 4px rgba(248, 180, 200, 0.2);
+}
+
+.service-admin-header {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.service-admin-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.service-admin-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.service-admin-info p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.service-admin-stats {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 16px;
+}
+
+.service-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.service-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.service-stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.service-stat-value.price {
+  color: var(--color-rose-dark);
+}
+
+.service-admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Настройки */
+.settings-section {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settings-section:last-of-type {
+  border-bottom: none;
+}
+
+.settings-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--color-text);
+}
+
+.settings-hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 14px;
+}
+
+.settings-time-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.settings-time-sep {
+  font-size: 20px;
+  color: var(--color-text-muted);
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.settings-time-row .form-group {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.weekdays-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weekday-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition);
+  user-select: none;
+  border: 2px solid var(--color-border);
+}
+
+.weekday-toggle.on {
+  background: var(--color-success-bg);
+  border-color: #a5d6a7;
+  color: #2e7d32;
+}
+
+.weekday-toggle.off {
+  background: var(--color-error-bg);
+  border-color: #ffcdd2;
+  color: #c62828;
+}
+
+.weekday-toggle-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.weekday-toggle.on .weekday-toggle-dot {
+  background: #4caf50;
+}
+
+.weekday-toggle.off .weekday-toggle-dot {
+  background: var(--color-error);
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    padding: 24px 0 60px;
+  }
+
+  .admin-page-header {
+    flex-direction: column;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-time-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-time-sep {
+    display: none;
+  }
+
+  .table-actions {
+    flex-direction: column;
+  }
+}
+
+/* ===== Пользователи ===== */
+.users-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.users-stat-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+.users-stat-num { font-size: 24px; font-weight: 700; color: var(--color-rose-dark); }
+.users-stat-label { font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+.user-avatar-cell { display: flex; align-items: center; gap: 8px; }
+.user-avatar-mini {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rose), var(--color-rose-dark));
+  color: white; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.role-pill { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.role-pill-admin { background: #fff8e1; color: #f57f17; }
+.role-pill-client { background: var(--color-rose-light); color: var(--color-rose-dark); }
+.row-blocked td { opacity: 0.55; }
+
+/* ===== Настройки — расширенные ===== */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.settings-left, .settings-right { display: flex; flex-direction: column; gap: 20px; }
+.settings-block { padding: 24px; }
+
+.weekdays-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.weekday-btn {
+  border: 2px solid var(--color-border); border-radius: 10px; padding: 8px 4px;
+  cursor: pointer; font-family: var(--font-body); transition: all var(--transition);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.weekday-short { font-size: 13px; font-weight: 700; }
+.weekday-full { display: none; }
+.weekday-status { font-size: 10px; }
+.weekday-on { background: var(--color-success-bg); border-color: #a5d6a7; color: #2e7d32; }
+.weekday-off { background: var(--color-error-bg); border-color: #ffcdd2; color: #c62828; }
+
+/* Список переопределений */
+.overrides-list { display: flex; flex-direction: column; gap: 10px; }
+.override-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; background: var(--color-beige); border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+.override-date { font-size: 14px; font-weight: 600; }
+.override-hours { font-size: 13px; color: var(--color-text-muted); margin-top: 2px; }
+.override-actions { display: flex; gap: 6px; }
+
+/* Календарь настроек */
+.settings-cal-nav {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+}
+.settings-cal-title { font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+.cal-nav-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--color-border);
+  background: var(--color-white); font-size: 18px; cursor: pointer; color: var(--color-brown);
+  display: flex; align-items: center; justify-content: center; transition: all var(--transition); line-height: 1;
+}
+.cal-nav-btn:hover { background: var(--color-rose-light); border-color: var(--color-rose); }
+
+.settings-cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+}
+.settings-cal-wd {
+  text-align: center; font-size: 10px; font-weight: 700; color: var(--color-text-muted);
+  text-transform: uppercase; padding: 6px 0;
+}
+.settings-cal-day {
+  min-height: 52px; border-radius: 8px; padding: 4px 2px; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}
+.settings-cal-day-active { cursor: pointer; }
+.cal-day-num { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+
+/* Цвета дней */
+.cal-workday { background: var(--color-success-bg); }
+.cal-weekend { background: var(--color-error-bg); opacity: 0.6; }
+.cal-holiday { background: var(--color-error-bg); }
+.cal-override { outline: 2px solid var(--color-warning); outline-offset: -2px; }
+.cal-today { font-weight: 800; outline: 2px solid var(--color-rose-dark); outline-offset: -2px; }
+
+.cal-day-actions {
+  display: flex; gap: 2px; flex-wrap: wrap; justify-content: center;
+}
+.cal-mini-btn {
+  font-size: 12px; background: none; border: none; cursor: pointer;
+  padding: 1px 2px; border-radius: 4px; line-height: 1;
+  transition: background var(--transition);
+}
+.cal-mini-btn:hover { background: rgba(0,0,0,0.1); }
+
+.cal-override-badge {
+  font-size: 9px; color: var(--color-brown); font-weight: 600;
+  background: white; border-radius: 4px; padding: 1px 3px; margin-top: 1px;
+}
+
+/* Легенда */
+.legend-dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  vertical-align: middle; margin-right: 3px;
+}
+.cal-workday-dot { background: #a5d6a7; }
+.cal-weekend-dot { background: #ef9a9a; }
+.cal-holiday-dot { background: #e57373; }
+.cal-override-dot { background: var(--color-warning); }
+
+/* Модал */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-card {
+  background: var(--color-white); border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-strong); padding: 32px; max-width: 440px; width: 100%;
+  animation: fadeIn 0.2s ease;
+}
+.modal-card h3 { font-size: 18px; margin-bottom: 4px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .settings-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .weekday-btn { padding: 6px 2px; }
+  .weekday-status { display: none; }
+  .settings-cal-day { min-height: 42px; }
+}
+
+.pending-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--color-rose-dark); color: white;
+  font-size: 12px; font-weight: 700; margin-left: 8px;
+  vertical-align: middle;
+}
+.table-client-name { font-weight: 600; font-size: 14px; }
+
+/* Кликабельные строки таблицы */
+.appt-table-row {
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.appt-table-row:hover td {
+  background: var(--color-rose-pale) !important;
+}
+.appt-table-row td:last-child {
+  cursor: default;
+}
+
+/* === Вкладки настроек === */
+.settings-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0;
+}
+.settings-tab {
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all var(--transition);
+  border-radius: 4px 4px 0 0;
+}
+.settings-tab:hover { color: var(--color-brown); background: var(--color-rose-pale); }
+.settings-tab.active { color: var(--color-rose-dark); border-bottom-color: var(--color-rose-dark); background: none; }
+
+/* === Методы уведомлений === */
+.notify-methods { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.notify-method-toggle {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--color-border); background: var(--color-white);
+  font-size: 14px; font-weight: 600; color: var(--color-text-muted);
+  transition: all var(--transition); user-select: none;
+}
+.notify-method-toggle.active { border-color: var(--color-rose-dark); background: var(--color-rose-pale); color: var(--color-rose-dark); }
+.notify-check { margin-left: 4px; color: var(--color-success); }
+
+/* === Шаблон === */
+.template-placeholders { background: var(--color-beige); border-radius: var(--border-radius-sm); padding: 16px; margin-bottom: 4px; }
+.template-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.template-tag {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--color-border); background: var(--color-white);
+  cursor: pointer; font-size: 12px; transition: all var(--transition);
+}
+.template-tag:hover { background: var(--color-rose-pale); border-color: var(--color-rose); }
+.template-tag code { font-size: 11px; color: var(--color-rose-dark); font-family: monospace; }
+.template-tag span { color: var(--color-text-muted); }
+.template-textarea { font-family: monospace; font-size: 13px; line-height: 1.7; resize: vertical; min-height: 280px; }
+.template-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* Pending cards */
+.pending-card { display:flex; align-items:center; gap:16px; padding:16px 20px; }
+.pending-card-cancel { border-left:4px solid #ff7043; background:linear-gradient(135deg,#fff3e0,white); }
+.pending-card-body { flex:1; }
+.pending-card-top { display:flex; align-items:center; gap:12px; margin-bottom:6px; flex-wrap:wrap; }
+.pending-card-date { font-size:13px; color:var(--color-text-muted); }
+.pending-card-client { font-weight:700; font-size:15px; margin-bottom:3px; }
+.pending-card-service { font-size:13px; color:var(--color-text-muted); }
+.pending-card-actions { display:flex; gap:8px; flex-shrink:0; flex-wrap:wrap; }
+
+.section-heading { font-size:18px; font-weight:600; color:var(--color-text); padding-bottom:8px; border-bottom:2px solid var(--color-border); }
+
+@media (max-width:600px) {
+  .pending-card { flex-direction:column; align-items:stretch; }
+  .pending-card-actions { justify-content:flex-end; }
+}
+
+/* Контролы записей */
+.appts-controls { display:flex; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.month-filter { display:flex; align-items:center; gap:8px; background:var(--color-white); border:1px solid var(--color-border); border-radius:50px; padding:4px 10px; flex-shrink:0; }
+.month-filter-label { font-size:14px; font-weight:700; color:var(--color-text); white-space:nowrap; min-width:130px; text-align:center; }
+.view-toggle { display:flex; gap:4px; flex-shrink:0; }
+.view-btn { width:36px; height:36px; border-radius:8px; border:2px solid var(--color-border); background:var(--color-white); font-size:16px; cursor:pointer; transition:all var(--transition); display:flex; align-items:center; justify-content:center; }
+.view-btn.active { background:var(--color-rose-light); border-color:var(--color-rose-dark); }
+
+/* Группировка по дням */
+.appts-grouped { display:flex; flex-direction:column; gap:20px; }
+.appts-day-group { border-radius:var(--border-radius); overflow:hidden; border:1px solid var(--color-border); }
+.appts-day-past { opacity:0.75; }
+.appts-day-header { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:var(--color-beige); border-bottom:1px solid var(--color-border); }
+.appts-day-label { font-weight:700; font-size:14px; color:var(--color-text); text-transform:capitalize; }
+.appts-day-count { font-size:12px; color:var(--color-text-muted); background:var(--color-white); padding:3px 10px; border-radius:20px; }
+.appts-day-list { background:var(--color-white); }
+.appts-day-row { display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid var(--color-border); cursor:pointer; transition:background var(--transition); }
+.appts-day-row:last-child { border-bottom:none; }
+.appts-day-row:hover { background:var(--color-rose-pale); }
+.appts-day-time { font-size:16px; font-weight:800; color:var(--color-rose-dark); min-width:48px; flex-shrink:0; }
+.appts-day-info { flex:1; display:flex; flex-direction:column; gap:2px; }
+.appts-day-client { font-weight:600; font-size:14px; }
+.appts-day-svc { font-size:12px; color:var(--color-text-muted); }
+.appts-day-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
+.appts-day-price { font-size:13px; font-weight:700; color:var(--color-rose-dark); }
+
+@media (max-width:600px) {
+  .appts-controls { gap:8px; }
+  .appts-day-row { flex-wrap:wrap; }
+  .appts-day-right { flex-direction:row; align-items:center; gap:8px; }
+}
+
+/* ===== Новый календарь графика работы ===== */
+.schedule-layout { display:flex; flex-direction:column; gap:20px; }
+.schedule-cal-block { }
+
+.sched-cal-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+
+.sched-cal-grid {
+  display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:16px;
+}
+.sched-cal-wd { text-align:center; font-size:11px; font-weight:700; color:var(--color-text-muted); text-transform:uppercase; padding:6px 0; }
+.sched-cal-empty { min-height:60px; }
+
+.sched-cal-day {
+  min-height:60px; border-radius:10px; padding:6px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; transition:all 0.18s ease; position:relative;
+  border:2px solid transparent;
+}
+.sched-cal-day:hover { transform:scale(1.06); border-color:rgba(0,0,0,0.15); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+
+/* Типы дней — крупные цвета */
+.sched-day-work { background:#e8f5e9; }
+.sched-day-holiday { background:#fde8ef; }
+.sched-day-weekend-week { background:#fff3e0; }
+.sched-day-override { background:#e3f2fd; }
+.sched-day-today { border-color:var(--color-rose-dark) !important; box-shadow:0 0 0 2px rgba(232,145,168,0.3); }
+
+.sched-day-num { font-size:18px; font-weight:800; line-height:1; }
+.sched-day-work .sched-day-num { color:#2e7d32; }
+.sched-day-holiday .sched-day-num { color:#c62828; }
+.sched-day-weekend-week .sched-day-num { color:#e65100; }
+.sched-day-override .sched-day-num { color:#1565c0; }
+
+.sched-day-hours { font-size:9px; color:#1565c0; margin-top:2px; font-weight:600; text-align:center; }
+.sched-day-label { font-size:9px; font-weight:700; text-transform:uppercase; margin-top:2px; color:#c62828; }
+
+/* Легенда */
+.sched-legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle; margin-right:4px; }
+.sched-work { background:#a5d6a7; }
+.sched-holiday { background:#f48fb1; }
+.sched-override { background:#90caf9; }
+
+/* Список особых дат */
+.sched-dates-list { margin-top:14px; border-top:1px solid var(--color-border); padding-top:12px; }
+.sched-dates-title { font-size:13px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+.sched-date-row { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:8px; background:var(--color-beige); margin-bottom:6px; }
+.sched-date-label { flex:1; font-size:13px; font-weight:500; }
+.sched-date-info { font-size:12px; color:var(--color-text-muted); }
+
+@media (max-width:600px) {
+  .sched-cal-day { min-height:44px; padding:4px 2px; }
+  .sched-day-num { font-size:14px; }
+  .sched-day-hours { display:none; }
+}
